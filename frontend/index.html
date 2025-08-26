@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agape Courier | On‑Demand Courier & Delivery Services</title>
+    <meta
+      name="description"
+      content="Fast, reliable, and secure courier services. Same-day, medical, legal, and scheduled routes. Get an instant quote today."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://rsms.me" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "brand-blue": "#002D62",
+              "brand-blue-dark": "#00224B",
+              "brand-red": "#C00000",
+              "brand-red-dark": "#A00000",
+            },
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui"],
+            },
+            boxShadow: {
+              soft: "0 10px 30px -10px rgba(0,0,0,0.25)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      .text-shadow {
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      }
+      .text-shadow-sm {
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      }
+      .container-narrow {
+        max-width: 1100px;
+      }
+      .container-wide {
+        max-width: 1280px;
+      }
+
+      /* Quote form emphasis */
+      #quoteForm {
+        gap: 1.5rem; /* ~gap-6 */
+        padding: 2rem; /* p-8 */
+        border: 1px solid #E5E7EB; /* gray-200 */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* shadow-xl-ish */
+        border-radius: 0.75rem; /* rounded-xl */
+      }
+      @media (min-width: 768px) {
+        #quoteForm { padding: 2.5rem; } /* md:p-10 */
+      }
+      #quoteForm input[type="text"],
+      #quoteForm input[type="tel"],
+      #quoteForm input[type="datetime-local"],
+      #quoteForm select,
+      #quoteForm textarea {
+        height: 2.75rem; /* h-11 */
+        width: 100%;
+        border: 1px solid #D1D5DB; /* gray-300 */
+        background-color: #F9FAFB; /* gray-50 */
+        color: #111827; /* gray-900 */
+        border-radius: 0.5rem; /* rounded-md */
+        padding: 0 0.75rem; /* px-3 */
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* shadow-sm */
+        transition: box-shadow .2s ease, border-color .2s ease;
+      }
+      #quoteForm textarea {
+        height: auto;
+        padding: 0.5rem 0.75rem; /* py-2 px-3 */
+      }
+      #quoteForm input::placeholder,
+      #quoteForm textarea::placeholder {
+        color: #9CA3AF; /* gray-400 */
+      }
+      #quoteForm input:focus,
+      #quoteForm select:focus,
+      #quoteForm textarea:focus {
+        outline: none;
+        border-color: #002D62; /* brand-blue */
+        box-shadow: 0 0 0 2px rgba(0,45,98,0.4); /* ring-2 brand-blue/40 */
+      }
+    /* Additional form panel styles */
+      .form-panel {
+        gap: 1.5rem;
+        padding: 2rem;
+        border: 1px solid #E5E7EB;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        border-radius: 0.75rem;
+      }
+      @media (min-width: 768px) {
+        .form-panel { padding: 2.5rem; }
+      }
+      .form-panel input[type="text"],
+      .form-panel input[type="email"],
+      .form-panel input[type="password"],
+      .form-panel input[type="tel"],
+      .form-panel input[type="datetime-local"],
+      .form-panel select,
+      .form-panel textarea {
+        height: 2.75rem;
+        width: 100%;
+        border: 1px solid #D1D5DB;
+        background-color: #F9FAFB;
+        color: #111827;
+        border-radius: 0.5rem;
+        padding: 0 0.75rem;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        transition: box-shadow .2s ease, border-color .2s ease;
+      }
+      .form-panel textarea {
+        height: auto;
+        padding: 0.5rem 0.75rem;
+      }
+      .form-panel input::placeholder,
+      .form-panel textarea::placeholder {
+        color: #9CA3AF;
+      }
+      .form-panel input:focus,
+      .form-panel select:focus,
+      .form-panel textarea:focus {
+        outline: none;
+        border-color: #002D62;
+        box-shadow: 0 0 0 2px rgba(0,45,98,0.4);
+      }
+    /* Contact form emphasis */
+      #contactForm {
+        border: 1px solid #E5E7EB; /* gray-200 */
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08); /* stronger than default */
+        border-radius: 0.75rem; /* rounded-xl */
+      }
+      #contactForm input[type="text"],
+      #contactForm input[type="email"],
+      #contactForm input[type="tel"],
+      #contactForm textarea {
+        height: 2.75rem; /* h-11 */
+        width: 100%;
+        border: 1px solid #D1D5DB; /* gray-300 */
+        background-color: #F9FAFB; /* gray-50 */
+        color: #111827; /* gray-900 */
+        border-radius: 0.5rem; /* rounded-md */
+        padding: 0 0.75rem; /* px-3 */
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05); /* shadow-sm */
+        transition: box-shadow .2s ease, border-color .2s ease;
+      }
+      #contactForm textarea {
+        height: auto;
+        padding: 0.5rem 0.75rem; /* py-2 px-3 */
+      }
+      #contactForm input::placeholder,
+      #contactForm textarea::placeholder {
+        color: #9CA3AF; /* gray-400 */
+      }
+      #contactForm input:focus,
+      #contactForm textarea:focus {
+        outline: none;
+        border-color: #002D62; /* brand-blue */
+        box-shadow: 0 0 0 2px rgba(0,45,98,0.4); /* ring-2 brand-blue/40 */
+      }
+    </style>
+    <!-- SEO: Open Graph and Twitter -->
+    <meta property="og:title" content="Agape Courier | On‑Demand Courier & Delivery Services" />
+    <meta property="og:description" content="Fast, reliable, and secure courier services. Same-day, medical, legal, and scheduled routes. Get an instant quote today." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yourdomain.com/" />
+    <meta property="og:image" content="https://yourdomain.com/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Agape Courier | On‑Demand Courier & Delivery Services" />
+    <meta name="twitter:description" content="Fast, reliable, and secure courier services with instant quotes." />
+    <meta name="robots" content="index,follow" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Agape Courier",
+      "url": "https://yourdomain.com/",
+      "description": "On‑demand courier and delivery services with online quotes and tracking."
+    }
+    </script>
+
+    <!-- Analytics (replace AGAPE_GA_ID at runtime to enable) -->
+    <script>
+      window.AGAPE_GA_ID = window.AGAPE_GA_ID || 'G-XXXXXXXXXX';
+      if (window.AGAPE_GA_ID && window.AGAPE_GA_ID !== 'G-XXXXXXXXXX') {
+        (function(id){
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){ dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', id);
+        })(window.AGAPE_GA_ID);
+      }
+    </script>
+  </head>
+  <body class="font-sans antialiased text-gray-800">
+    <!-- Top Bar -->
+    <div class="bg-brand-blue text-white text-xs">
+      <div
+        class="container mx-auto container-wide px-4 py-2 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2 opacity-90">
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.37 1.7.73 2.47a2 2 0 0 1-.45 2.18L8.09 9.91a16 16 0 0 0 6 6l1.54-1.3a2 2 0 0 1 2.18-.45c.77.36 1.61.61 2.47.73A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            <span>(800) 123-4567</span>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 opacity-90">
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M4 4h16v16H4z" />
+              <path d="M22 6l-10 7L2 6" />
+            </svg>
+            <span>support@agapecourier.com</span>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+          <a href="#quote" class="hover:underline">Request a Quote</a>
+          <a href="#contact" class="hover:underline">Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header / Nav -->
+    <header
+      id="header"
+      class="sticky top-0 z-40 bg-transparent transition-all duration-300"
+    >
+      <div class="container mx-auto container-wide px-4">
+        <div class="h-20 flex items-center justify-between">
+          <a
+            href="#home"
+            class="flex items-center gap-2 text-brand-blue font-extrabold text-xl"
+          >
+            <svg
+              class="h-8 w-auto"
+              viewBox="0 0 200 50"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <text
+                x="10"
+                y="35"
+                font-family="Inter, sans-serif"
+                font-size="30"
+                font-weight="700"
+                fill="currentColor"
+              >
+                Agape
+              </text>
+              <text
+                x="100"
+                y="35"
+                font-family="Inter, sans-serif"
+                font-size="30"
+                font-weight="300"
+                fill="currentColor"
+              >
+                Courier
+              </text>
+            </svg>
+          </a>
+          <nav class="hidden md:flex items-center gap-6 text-sm">
+            <a href="#home" class="hover:text-brand-blue">Home</a>
+            <a href="#services" class="hover:text-brand-blue">Services</a>
+            <a href="about.html" class="hover:text-brand-blue">About</a>
+            <a href="rates.html" class="hover:text-brand-blue"
+              >Rates</a
+            >
+            <a href="#contact" class="hover:text-brand-blue">Contact</a>
+          </nav>
+          <div class="hidden md:flex items-center gap-3">
+            <a
+              href="#"
+              data-auth="login"
+              class="px-5 py-2 rounded-full border border-brand-blue text-brand-blue font-semibold hover:bg-brand-blue hover:text-white transition"
+              >Login</a
+            >
+            <a
+              href="#"
+              data-auth="signup"
+              class="px-5 py-2 rounded-full bg-brand-red text-white font-semibold hover:bg-brand-red-dark transition"
+              aria-label="Sign up for Agape Courier"
+              >Sign Up</a
+            >
+          </div>
+          <button
+            id="mobileMenuBtn"
+            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md text-brand-blue hover:bg-gray-100"
+          >
+            <svg
+              class="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden pb-4">
+          <nav class="flex flex-col gap-2 text-sm">
+            <a href="#home" class="py-2">Home</a>
+            <a href="#services" class="py-2">Services</a>
+            <a href="about.html" class="py-2">About</a>
+            <a href="rates.html" class="py-2">Rates</a>
+            <a href="#contact" class="py-2">Contact</a>
+            <a href="#" data-auth="login" class="py-2 font-semibold text-brand-blue">Login</a>
+            <a href="#" data-auth="signup" class="py-2">Sign Up</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="relative">
+      <div class="absolute inset-0">
+        <div
+          class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2070&auto=format&fit=crop')] bg-center bg-cover"
+        ></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/50"
+        ></div>
+      </div>
+      <div
+        class="relative container mx-auto container-wide px-4 py-24 md:py-32"
+      >
+        <div class="grid gap-10 items-center">
+          <div class="text-white">
+            <h1
+              class="text-4xl md:text-6xl font-extrabold leading-tight text-shadow"
+            >
+              On‑Demand Courier Service
+            </h1>
+            <p
+              class="mt-4 text-lg md:text-xl max-w-2xl text-white/90 text-shadow-sm"
+            >
+              Fast, reliable, and secure deliveries. Same‑day, medical, legal,
+              and scheduled routes.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a
+                href="#quote"
+                class="px-6 py-3 rounded-full bg-brand-red hover:bg-brand-red-dark text-white font-semibold shadow-soft transition"
+                >Get an Instant Quote</a
+              >
+              <a
+                href="track.html"
+                class="px-6 py-3 rounded-full border border-white/60 text-white hover:bg-white/10 font-semibold transition"
+                >Track Package</a
+              >
+            </div>
+            <div class="mt-8 flex items-center gap-6 text-white/90">
+              <div class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M9 12l2 2 4-4" />
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+                </svg>
+                <span>Same‑Day Delivery</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M9 12l2 2 4-4" />
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+                </svg>
+                <span>24/7 Service</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg
+                  class="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M9 12l2 2 4-4" />
+                  <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />
+                </svg>
+                <span>Real‑Time Tracking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto container-wide px-4">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="bg-white rounded-xl shadow p-6 text-center">
+            <div
+              class="mx-auto w-14 h-14 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue"
+            >
+              <svg
+                class="w-7 h-7"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Fast & Reliable</h3>
+            <p class="text-gray-600 mt-1">
+              Lightning-fast deliveries you can count on, every time.
+            </p>
+          </div>
+          <div class="bg-white rounded-xl shadow p-6 text-center">
+            <div
+              class="mx-auto w-14 h-14 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue"
+            >
+              <svg
+                class="w-7 h-7"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01"
+                />
+                <path
+                  d="M12 18h.01M12 6h.01M6 12h.01M18 12h.01M7 7h.01M17 7h.01M7 17h.01M17 17h.01"
+                />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Competitive Pricing</h3>
+            <p class="text-gray-600 mt-1">
+              Affordable rates with no surprises and full transparency.
+            </p>
+          </div>
+          <div class="bg-white rounded-xl shadow p-6 text-center">
+            <div
+              class="mx-auto w-14 h-14 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue"
+            >
+              <svg
+                class="w-7 h-7"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 8v4l3 3" />
+                <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">24/7 Service</h3>
+            <p class="text-gray-600 mt-1">
+              We're here for you around the clock, every day.
+            </p>
+          </div>
+          <div class="bg-white rounded-xl shadow p-6 text-center">
+            <div
+              class="mx-auto w-14 h-14 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue"
+            >
+              <svg
+                class="w-7 h-7"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M9 12l2 2 4-4" />
+                <path
+                  d="M12 2.944A12 12 0 003 9c0 5.59 3.82 10.29 9 11.62 5.18-1.33 9-6.03 9-11.62 0-1.04-.13-2.05-.38-3.02A12 12 0 0012 2.94z"
+                />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Secure Handling</h3>
+            <p class="text-gray-600 mt-1">
+              Your packages handled with utmost care and security.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20">
+      <div class="container mx-auto container-wide px-4">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-blue">
+            Agape Courier Services
+          </h2>
+          <p class="mt-3 text-gray-600">
+            From same-day and next-day deliveries to specialized medical and legal courier services.
+          </p>
+        </div>
+        <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Same/Next-Day Delivery -->
+          <div class="group bg-white rounded-xl shadow ring-1 ring-gray-100 p-6 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Same/Next‑Day Delivery</h3>
+            <p class="text-gray-600 mt-1">Priority deliveries with real‑time updates and proof of delivery.</p>
+            <a href="#quote" class="inline-flex items-center gap-1 mt-4 text-brand-blue font-semibold group-hover:underline">
+              Get a quote
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Scheduled Routes -->
+          <div class="group bg-white rounded-xl shadow ring-1 ring-gray-100 p-6 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 5h18M8 3v4M16 3v4" />
+                <rect x="3" y="7" width="18" height="14" rx="2" />
+                <path d="M8 13h4M8 17h8" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Scheduled Routes</h3>
+            <p class="text-gray-600 mt-1">Reliable recurring pickups and deliveries tailored to your schedule.</p>
+            <a href="#quote" class="inline-flex items-center gap-1 mt-4 text-brand-blue font-semibold group-hover:underline">
+              Get a quote
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Medical Courier -->
+          <div class="group bg-white rounded-xl shadow ring-1 ring-gray-100 p-6 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 9v6M9 12h6" />
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Medical Courier</h3>
+            <p class="text-gray-600 mt-1">HIPAA‑aware handling for specimens, prescriptions, and equipment.</p>
+            <a href="#quote" class="inline-flex items-center gap-1 mt-4 text-brand-blue font-semibold group-hover:underline">
+              Get a quote
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- Legal Courier -->
+          <div class="group bg-white rounded-xl shadow ring-1 ring-gray-100 p-6 hover:shadow-lg transition">
+            <div class="w-12 h-12 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16v16H4z" />
+                <path d="M8 8h8M8 12h8M8 16h5" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-semibold text-lg">Legal Courier</h3>
+            <p class="text-gray-600 mt-1">Time‑sensitive filings and document runs with chain‑of‑custody.</p>
+            <a href="#quote" class="inline-flex items-center gap-1 mt-4 text-brand-blue font-semibold group-hover:underline">
+              Get a quote
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    
+    
+    <!-- Auth Chat Widget -->
+    <div id="authWidget" class="fixed z-50 bottom-4 right-4 w-[95%] max-w-md bg-white rounded-xl shadow-2xl ring-1 ring-gray-200 overflow-hidden hidden">
+      <div class="flex items-center justify-between px-4 py-3 bg-brand-blue text-white">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/></svg>
+          <span class="font-semibold" id="authWidgetTitle">Login</span>
+        </div>
+        <button id="authWidgetClose" class="w-8 h-8 inline-flex items-center justify-center rounded hover:bg-white/10" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-4 max-h-[70vh] overflow-y-auto">
+        <!-- Login View -->
+        <div id="authLoginView">
+          <form id="loginForm" class="form-panel grid bg-white">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Email or Username</label>
+              <input type="text" name="username" required class="mt-1" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Password</label>
+              <input type="password" name="password" required class="mt-1" />
+            </div>
+            <div class="flex items-center justify-end">
+              <div class="text-sm">
+                <a href="#" id="forgotUsernameToggle" class="text-brand-blue hover:underline mr-4">Forgot username?</a>
+                <a href="#" id="forgotPasswordToggle" class="text-brand-blue hover:underline">Forgot password?</a>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <button type="submit" class="px-6 py-3 rounded-full bg-brand-blue text-white font-semibold hover:bg-brand-blue-dark transition disabled:opacity-60" id="loginSubmitBtn">Login</button>
+              <p id="loginStatus" class="text-sm text-gray-600" role="status" aria-live="polite"></p>
+            </div>
+            <p class="text-sm text-gray-600">New here? <a href="#" data-auth-switch="signup" class="text-brand-blue hover:underline">Create an account</a></p>
+          </form>
+
+          <div id="forgotUsernamePanel" class="form-panel bg-white mt-4 hidden">
+            <h3 class="font-semibold text-lg text-brand-blue">Recover Username</h3>
+            <form id="forgotUsernameForm" class="grid mt-4 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" name="email" required class="mt-1" placeholder="you@example.com" />
+              </div>
+              <div class="flex items-center gap-4">
+                <button type="submit" class="px-5 py-2 rounded-full bg-brand-blue text-white font-semibold hover:bg-brand-blue-dark transition disabled:opacity-60" id="forgotUsernameSubmitBtn">Send</button>
+                <p id="forgotUsernameStatus" class="text-sm text-gray-600" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+
+          <div id="forgotPasswordPanel" class="form-panel bg-white mt-4 hidden">
+            <h3 class="font-semibold text-lg text-brand-blue">Reset Password</h3>
+            <form id="forgotPasswordForm" class="grid mt-4 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Email or Username</label>
+                <input type="text" name="usernameOrEmail" required class="mt-1" />
+              </div>
+              <div class="flex items-center gap-4">
+                <button type="submit" class="px-5 py-2 rounded-full bg-brand-blue text-white font-semibold hover:bg-brand-blue-dark transition disabled:opacity-60" id="forgotPasswordSubmitBtn">Send Reset Link</button>
+                <p id="forgotPasswordStatus" class="text-sm text-gray-600" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Signup View -->
+        <div id="authSignupView" class="hidden">
+          <form id="signupForm" class="form-panel grid bg-white">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Full Name</label>
+                <input type="text" name="fullName" required class="mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Company (optional)</label>
+                <input type="text" name="company" class="mt-1" />
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" name="email" required class="mt-1" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Phone</label>
+                <input type="tel" name="phone" required class="mt-1" placeholder="(555) 555-5555" />
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Password</label>
+                <input type="password" name="password" required class="mt-1" minlength="8" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                <input type="password" name="confirmPassword" required class="mt-1" minlength="8" />
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 text-sm text-gray-700 mt-2">
+              <input type="checkbox" name="terms" required class="rounded border-gray-300" />
+              I agree to the Terms and Privacy Policy
+            </label>
+            <div class="flex items-center gap-4 mt-2">
+              <button type="submit" class="px-6 py-3 rounded-full bg-brand-blue text-white font-semibold hover:bg-brand-blue-dark transition disabled:opacity-60" id="signupSubmitBtn">Create Account</button>
+              <p id="signupStatus" class="text-sm text-gray-600" role="status" aria-live="polite"></p>
+            </div>
+            <p class="text-sm text-gray-600">Have an account? <a href="#" data-auth-switch="login" class="text-brand-blue hover:underline">Login</a></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <section id="quote" class="py-20 bg-gray-50">
+      <div class="container mx-auto container-narrow px-4">
+        <div class="grid md:grid-cols-2 gap-10 items-start">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-brand-blue">Get an Instant Quote</h2>
+            <p class="mt-3 text-gray-600">Enter your pickup and drop‑off details to receive a quick estimate.</p>
+            <ul class="mt-6 space-y-3 text-gray-700">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+                <span>Same‑day, next‑day, and scheduled routes</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+                <span>Up‑front pricing — no hidden fees</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 mt-0.5 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+                <span>Real‑time updates via SMS/email</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <form id="quoteForm" class="grid gap-5 bg-white p-6 md:p-8 rounded-xl shadow-lg">
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Pickup Address</label>
+                  <input type="text" name="pickup" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue" placeholder="123 Main St, City, ST" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Drop‑off Address</label>
+                  <input type="text" name="dropoff" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue" placeholder="456 Oak Ave, City, ST" />
+                </div>
+              </div>
+              <div class="grid md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Package Size</label>
+                  <select name="size" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue">
+                    <option value="">Select size</option>
+                    <option>Envelope</option>
+                    <option>Small Box</option>
+                    <option>Medium Box</option>
+                    <option>Large Box</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Ready At</label>
+                  <input type="datetime-local" name="readyAt" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Service</label>
+                  <select name="service" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue">
+                    <option value="">Select service</option>
+                    <option>Same‑Day</option>
+                    <option>Next‑Day</option>
+                    <option>Scheduled Route</option>
+                    <option>Medical Courier</option>
+                    <option>Legal Courier</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Your Name</label>
+                  <input type="text" name="name" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue" />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700">Phone</label>
+                  <input type="tel" name="phone" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue" placeholder="(555) 555-5555" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">Notes</label>
+                <textarea name="notes" rows="3" class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue" placeholder="Anything we should know?"></textarea>
+              </div>
+              <div class="grid gap-2">
+                <button type="submit" class="px-6 py-3 rounded-full bg-brand-blue text-white font-semibold hover:bg-brand-blue-dark transition disabled:opacity-60" id="quoteSubmitBtn">Request Quote</button>
+                <p id="quoteStatus" class="text-sm text-gray-600" role="status" aria-live="polite"></p>
+                <p class="text-xs text-gray-500">By submitting, you agree to be contacted about your request. We never share your information.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20">
+      <div class="container mx-auto container-narrow px-4">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-brand-blue">
+            Contact Us
+          </h2>
+          <p class="mt-3 text-gray-600">Have questions? Send us a message and we'll respond quickly.</p>
+        </div>
+        <form id="contactForm" class="mt-10 grid gap-6 bg-white p-6 md:p-8 rounded-xl shadow">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Name</label>
+              <input type="text" name="name" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Email</label>
+              <input type="email" name="email" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Message</label>
+            <textarea name="message" rows="4" required class="mt-1 w-full rounded-md border-gray-300 focus:border-brand-blue focus:ring-brand-blue"></textarea>
+          </div>
+          <div class="flex items-center gap-4">
+            <button type="submit" class="px-6 py-3 rounded-full bg-brand-blue text-white font-semibold hover:bg-brand-blue-dark transition disabled:opacity-60" id="contactSubmitBtn">Send Message</button>
+            <p id="contactStatus" class="text-sm text-gray-600" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="mt-8 text-center text-sm text-gray-600">
+          Or call us at <a href="tel:+18001234567" class="text-brand-blue font-semibold">+1 (800) 123-4567</a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Optional: paste your Firebase and API config
+      // window.AGAPE_FIREBASE_CONFIG = { apiKey: '...', authDomain: '...', projectId: '...', appId: '...', measurementId: 'G-XXXX' };
+      // window.AGAPE_API_BASE = 'https://api.yourdomain.com';
+    </script>
+    <script type="module" src="assets/app.js"></script>
+
+  </body>
+</html>
